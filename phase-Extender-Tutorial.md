@@ -5,21 +5,21 @@ This tutorial provides hands on for preparing required `input files` and running
 ## Part-A: Run phase extender.
 ### Step 01: Prepare input files.
 
-  **A) Convert VCF to haplotype file:**
+  **A) Convert VCF to haplotype file using [VCF-Simplify](https://github.com/everestial/VCF-Simplify#example-02-vcf-to-haplotype):**
 ```
-python3 vcf_to_table-v3.py --mode VcfToHap --PI PI --PG PG --vcf RBphased_file.vcf --out haploype_file.txt
+python3 VCF-Simplify.py SimplifyVCF -toType haplotype -PI PI -PG PG -vcf RBphased_file.vcf -out haploype_file.txt
 ```
       
   **Note:**
-  - If RBphase information is represented by FORMAT fields other than "PI" and "PG", then it can be replaced accordingly.
-  - `"--unphased yes"` can be added to `"vcf_to_table-v3.py"` to include the unphased genotypes. This parameter will not affect the phase extension, and is only included to keep the whole data intact.
-  - run command `python3 vcf_to_table-v3.py --help` for more details on VCF and haplotype reference panel to table conversion.
+  - If RBphase information is represented by FORMAT fields other than **"PI"** and **"PG"**, then it can be replaced accordingly.
+  - `"--unphased yes"` flag can be raised to include the unphased genotypes. This parameter will not affect the phase extension, and is only included to keep the whole data intact.
+  - run command `python3 VCF-Simplify.py SimplifyVCF -h` for more details on VCF and haplotype reference panel to table conversion.
   
 <br>
 
   **B) Convert haplotype reference panel (VCF) to haplotype file:**  
 ```
-python3 vcf_to_table-v3.py --mode RefPanelToHap --PI CHROM --PG GT --vcf RefPanel.vcf --out RefPanel_haploype.txt
+python3 VCF-Simplify.py SimplifyVCF -toType haplotype --PI CHROM --PG GT --vcf RefPanel.vcf --out RefPanel_haploype.txt
 ```
 
 <br>
@@ -29,17 +29,17 @@ Parameters that are not called are set at default value.
 
   - **Call for help -**
 ```
-python3 phase_extender_v1-final.py --help
+python3 phase-Extender.py --help
 ```
 <br>
     
   - **Example test case 01 (with minimal parameters) -**\
 Use data from [example 01](https://github.com/everestial/phase-Extender/tree/master/example01)
 ```
-python3 phase_extender_v1-final.py --input input_haplotype_file.txt --SOI ms02g --lods 10
+python3 phase-Extender.py --input input_haplotype_file.txt --SOI ms02g --lods 10
   
 # to write the computed LOD between two blocks to the output file
-python3 phase_extender_v1-final.py --input input_haplotype_file.txt --SOI ms02g --writeLOD yes
+python3 phase-Extender.py --input input_haplotype_file.txt --SOI ms02g --writeLOD yes
 
 #Output is stored in directory `ms02g_extended\`
 ```
@@ -53,27 +53,27 @@ Use data from [example 02](https://github.com/everestial/phase-Extender/tree/mas
   # ... preparing transition matrix between two consecutive blocks
 # set lods2 cutoff threshold at 10
 # prepare descriptive statistics of the haplotype (initial vs. final) 
-python3 phase_extender_v1-final.py --nt 2 --input haplotype_file_test02.txt --SOI ms02g --numHets 25 --culLH maxPd --hapStats yes --lods 10
+python3 phase-Extender.py --nt 2 --input haplotype_file_test02.txt --SOI ms02g --numHets 25 --culLH maxPd --hapStats yes --lods 10
 
 # Output is stored in directory `ms02g_extended\`.
 
 
 # to assign output to a different directory
-python3 phase_extender_v1-final.py --input haplotype_file_test02.txt --SOI ms02g --output my_test
+python3 phase-Extender.py --input haplotype_file_test02.txt --SOI ms02g --output my_test
 # Output is stored in directory `my_test\`.
 
 # add "Reference Haplotype Panel" to the run
-python3 phase_extender_v1-final.py --nt 2 --input haplotype_file_test02.txt --SOI ms02g --numHets 25 --culLH maxPd --hapStats yes --refHap refPanel_lyrata_test02.txt
+python3 phase-Extender.py --nt 2 --input haplotype_file_test02.txt --SOI ms02g --numHets 25 --culLH maxPd --hapStats yes --refHap refPanel_lyrata_test02.txt
 
 # add "bed file" to the run
-python3 phase_extender_v1-final.py --nt 1 --input haplotype_file_test02.txt --SOI ms02g --numHets 25 --culLH maxPd --hapStats yes --refHap refPanel_lyrata_test02.txt --bed bed_boundries.bed
+python3 phase-Extender.py --nt 1 --input haplotype_file_test02.txt --SOI ms02g --numHets 25 --culLH maxPd --hapStats yes --refHap refPanel_lyrata_test02.txt --bed bed_boundries.bed
 
 # only use samples from "reference panel" to run phase extension
-python3 phase_extender_v1-final.py --input haplotype_file_test02.txt --SOI ms02g --useSample refHap
+python3 phase-Extender.py --input haplotype_file_test02.txt --SOI ms02g --refHap refPanel_lyrata_test02.txt --useSample refHap
 
-# only use select sample to prepare transition matrix probabilities
+# only use specific samples to to run phase extension
 # ** it is possible to mix sample names between reference panel and input haplotype file
-python3 phase_extender_v1-final.py --input haplotype_file_test02.txt --SOI ms02g --useSample ms01e,ms02g,MA605,Sp76
+python3 phase-Extender.py --input haplotype_file_test02.txt --SOI ms02g --useSample ms01e,ms02g,MA605,Sp76
 ```
 <br>
 
@@ -82,7 +82,7 @@ The data is ReadBackPhased haplotype (chr2 and chr3) from several samples of *A.
     - input file is "**inputHaplotype_chr2n3.txt**".
     - output are in directory "**ms02g_chr2n3_output**" 
 ```
-python3 phase_extender_v1-final.py --nt 2 --input haplotype_file_RBphased_chr2n3.Vars.txt --SOI ms02g --output ms02g_chr2n3_output --numHets 25 --culLH 'maxPd' --hapStats yes --lods 10 --writeLOD yes --addMissingSites yes
+python3 phase-Extender.py --nt 2 --input haplotype_file_RBphased_chr2n3.Vars.txt --SOI ms02g --output ms02g_chr2n3_output --numHets 25 --culLH 'maxPd' --hapStats yes --lods 10 --writeLOD yes --addMissingSites yes
 ```
 <br>
 <br>
@@ -93,7 +93,7 @@ python3 phase_extender_v1-final.py --nt 2 --input haplotype_file_RBphased_chr2n3
 
 **Initial phase state of sample `ms02g` in input file:**
 ```
-ms02g_PI    ms02g_PG_al
+ms02g:PI    ms02g:PG_al
 6     C|T
 6     T|C
 6     A|C
@@ -107,7 +107,7 @@ ms02g_PI    ms02g_PG_al
 
 **Extended phase state of sample `ms02g` (with computed LOD) in output file:**
 ```
-contig	pos	ref	all-alleles	ms02g_PI	ms02g_PG_al	log2odds
+CHROM	POS	REF	all-alleles	ms02g:PI	ms02g:PG_al	log2odds
 2	15881764	.	.	6	C|T	.
 2	15881767	.	.	6	T|C	.
 2	15881989	.	.	6	A|C	.
