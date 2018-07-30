@@ -1,6 +1,6 @@
 Welcome to the phase-Extender wiki!
 
-This tutorial provides hands on for preparing required `input files` and running `phase-Extender`. **phase-Extender** is run with three different example sets and test files for the runs are provided in the appropriate links.
+This tutorial provides the requisite knowledge for preparing required `input files` and running `phase-Extender`. **phase-Extender** is run with three different example sets and test files for the runs are provided in the appropriate links.
 
 ## Part-A: Run phase extender.
 ### Step 01: Prepare input files.
