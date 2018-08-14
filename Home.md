@@ -82,7 +82,7 @@ The data is ReadBackPhased haplotype (chr2 and chr3) from several samples of *A.
     - input file is "**inputHaplotype_chr2n3.txt**".
     - output are in directory "**ms02g_chr2n3_output**" 
 ```
-python3 phase-Extender.py --nt 2 --input haplotype_file_RBphased_chr2n3.Vars.txt --SOI ms02g --output ms02g_chr2n3_output --numHets 25 --culLH 'maxPd' --hapStats yes --lods 10 --writeLOD yes --addMissingSites yes
+python3 phase-Extender.py --nt 2 --input inputHaplotype_chr2n3.txt --SOI ms02g --output ms02g_chr2n3_output --numHets 25 --culLH 'maxPd' --hapStats yes --lods 10 --writeLOD yes --addMissingSites yes
 ```
 <br>
 <br>
